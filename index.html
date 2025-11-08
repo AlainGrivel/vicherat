@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>QUIZ SŒURS VICHERAT</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      font-size: 3em;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 50px;
+    }
+    .left, .right {
+      font-size: 2em;
+      font-weight: bold;
+    }
+    .left {
+      text-align: left;
+      flex: 1;
+    }
+    .right {
+      text-align: right;
+      flex: 1;
+    }
+    #startBtn {
+      font-size: 1.5em;
+      padding: 10px 20px;
+      margin-top: 30px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>QUIZ SŒURS VICHERAT</h1>
+
+  <div class="container">
+    <div class="left">
+      Prénom : <span id="prenomDisplay">________</span>
+    </div>
+    <div class="right">
+      Temps : <span id="timer">00:00</span>
+    </div>
+  </div>
+
+  <input type="text" id="prenomInput" placeholder="Entrez votre prénom" style="font-size:1.2em;">
+  <br>
+  <button id="startBtn">Démarrez</button>
+
+  <script>
+    let timerInterval;
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      const prenom = document.getElementById('prenomInput').value.trim();
+      if (prenom === "") {
+        alert("Veuillez entrer votre prénom.");
+        return;
+      }
+
+      // Stockage du prénom et de l'heure de départ
+      sessionStorage.setItem('prenom', prenom);
+      sessionStorage.setItem('startTime', new Date().toISOString());
+
+      // Redirection vers la première question
+      window.location.href = "question1.html";
+    });
+
+    // Affichage dynamique du prénom si déjà saisi
+    const storedPrenom = sessionStorage.getItem('prenom');
+    if (storedPrenom) {
+      document.getElementById('prenomDisplay').textContent = storedPrenom;
+    }
+
+    // Timer (affichage uniquement, pas de démarrage ici)
+    function updateTimer() {
+      const startTime = sessionStorage.getItem('startTime');
+      if (!startTime) return;
+
+      const now = new Date();
+      const elapsed = Math.floor((now - new Date(startTime)) / 1000);
+      const minutes = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const seconds = String(elapsed % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+    }
+
+    setInterval(updateTimer, 1000);
+  </script>
+
+</body>
+</html>

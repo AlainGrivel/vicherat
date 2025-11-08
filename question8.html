@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Question 8 - QUIZ SŒURS VICHERAT</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-top: 40px;
+    }
+    .proposition {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+    .proposition label {
+      margin-right: 20px;
+    }
+    .feedback {
+      color: red;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    button {
+      margin-top: 30px;
+      font-size: 1.2em;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>Prénom : <span id="prenomDisplay">...</span></div>
+    <div>Temps : <span id="timer">00:00</span></div>
+  </div>
+
+  <h2>8 Étymologie du nom Vicherat</h2>
+
+  <form id="quizForm">
+    <div class="proposition">
+      Avocat : Vient du grec Vichus Ratapoulos qui signifie déesse de la douceur et de l’amour<br>
+      <label><input type="radio" name="Avocat" value="VRAI"> VRAI</label>
+      <label><input type="radio" name="Avocat" value="FAUX"> FAUX</label>
+    </div>
+    <div class="proposition">
+      Blette : Vient du latin Vichusbaccus qui signifie alcool<br>
+      <label><input type="radio" name="Blette" value="VRAI"> VRAI</label>
+      <label><input type="radio" name="Blette" value="FAUX"> FAUX</label>
+    </div>
+    <div class="proposition">
+      Choux de Bruxelles : Vient de l’allemand Vicherat dérive de wig = combat, hari = armée<br>
+      <label><input type="radio" name="Choux" value="VRAI"> VRAI</label>
+      <label><input type="radio" name="Choux" value="FAUX"> FAUX</label>
+    </div>
+  </form>
+
+  <div class="feedback" id="feedback"></div>
+
+  <button onclick="verifierReponses()">Valider</button>
+
+  <script>
+    const prenom = sessionStorage.getItem('prenom');
+    const startTime = sessionStorage.getItem('startTime');
+
+    if (prenom) {
+      document.getElementById('prenomDisplay').textContent = prenom;
+    }
+
+    function updateTimer() {
+      const now = new Date();
+      const elapsed = Math.floor((now - new Date(startTime)) / 1000);
+      const minutes = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const seconds = String(elapsed % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+    }
+
+    if (startTime) {
+      setInterval(updateTimer, 1000);
+    }
+
+    function verifierReponses() {
+      const feedback = document.getElementById('feedback');
+      const attendu = {
+        Avocat: "FAUX",
+        Blette: "FAUX",
+        Choux: "VRAI"
+      };
+
+      for (let prop in attendu) {
+        const choix = document.querySelector(`input[name="${prop}"]:checked`);
+        if (!choix) {
+          feedback.textContent = "Veuillez répondre VRAI ou FAUX à chaque proposition.";
+          return;
+        }
+        if (choix.value !== attendu[prop]) {
+          feedback.textContent = "Une ou plusieurs réponses sont incorrectes. Essayez encore.";
+          return;
+        }
+      }
+
+      window.location.href = "question9.html";
+    }
+  </script>
+
+</body>
+</html>

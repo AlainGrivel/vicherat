@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Question 11 - QUIZ SŒURS VICHERAT</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2em;
+      margin-top: 40px;
+    }
+    .question {
+      margin-top: 20px;
+      font-size: 1.2em;
+      padding-left: 20px;
+    }
+    button {
+      margin-top: 40px;
+      font-size: 1.2em;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>Prénom : <span id="prenomDisplay">...</span></div>
+    <div>Temps : <span id="timer">00:00</span></div>
+  </div>
+
+  <h2>11 Question de mémoire : Préparez vous à restituez oralement les bonnes réponses vous pouvez revenir en arrière avec les flèches</h2>
+
+  <div class="question">1. Pourquoi Johnny Halliday et les filles Vicherat ont une histoire commune</div>
+  <div class="question">2. Le code postal de Sivry sur Meuse + l’année où Nathalie a eu 18 ans donne</div>
+  <div class="question">3. Quel est le code postal de Châtel-sur-Moselle ?</div>
+  <div class="question">4. Prix d’un billet simple pour visiter l’une des maisons où a habité Véro ?</div>
+  <div class="question">5. Avant l’arrivée des sœurs Vicherat à Xonrupt, la roche du diable s’appelait Roche Paradis</div>
+  <div class="question">6. D’après Google Maps, si je pars ce soir à 19h30 pour arriver à Sivry en transport en commun</div>
+  <div class="question">7. Quel est le vrai nom de famille de Martial ?</div>
+  <div class="question">8. Étymologie du nom Vicherat</div>
+  <div class="question">9. Pourquoi dit-on que Rebelle, le chat de Nathalie, est un rat de bibliothèque ?</div>
+  <div class="question">10. Châtel-sur-Moselle possède un magnifique château qui a été complètement détruit</div>
+
+  <button onclick="finQuiz()">Afficher le temps total</button>
+
+  <script>
+    const prenom = sessionStorage.getItem('prenom');
+    const startTime = sessionStorage.getItem('startTime');
+
+    if (prenom) {
+      document.getElementById('prenomDisplay').textContent = prenom;
+    }
+
+    function updateTimer() {
+      const now = new Date();
+      const elapsed = Math.floor((now - new Date(startTime)) / 1000);
+      const minutes = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const seconds = String(elapsed % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+    }
+
+    if (startTime) {
+      setInterval(updateTimer, 1000);
+    }
+
+    function finQuiz() {
+      window.location.href = "resultat.html";
+    }
+  </script>
+
+</body>
+</html>

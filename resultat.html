@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Résultat - QUIZ SŒURS VICHERAT</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 80px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 40px;
+    }
+    .prenom {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    .temps {
+      font-size: 5em;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Bravo pour avoir terminé le quiz !</h1>
+  <div class="prenom"><span id="prenomDisplay">...</span></div>
+  <div class="temps" id="tempsTotal">00:00</div>
+
+  <script>
+    const prenom = sessionStorage.getItem('prenom');
+    const startTime = sessionStorage.getItem('startTime');
+
+    if (prenom) {
+      document.getElementById('prenomDisplay').textContent = prenom;
+    }
+
+    if (startTime) {
+      const now = new Date();
+      const elapsed = Math.floor((now - new Date(startTime)) / 1000);
+      const minutes = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const seconds = String(elapsed % 60).padStart(2, '0');
+      document.getElementById('tempsTotal').textContent = `${minutes}:${seconds}`;
+    }
+  </script>
+
+</body>
+</html>
